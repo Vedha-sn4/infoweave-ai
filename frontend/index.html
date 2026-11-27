@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <meta name="description" content="Your personal information, connected and ready to use.">
+    <title>InfoWeave AI | Personal Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <a class="brand" href="#dashboard" aria-label="InfoWeave AI dashboard">
+                <span class="brand-icon" aria-hidden="true">I</span>
+                <span class="brand-copy">
+                    <strong>InfoWeave <span>AI</span></strong>
+                    <small>PERSONAL INTELLIGENCE</small>
+                </span>
+            </a>
+
+            <p class="menu-label">WORKSPACE</p>
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard"><span aria-hidden="true">⌂</span> Overview</a>
+                <a href="#documents" class="nav-link" data-section="documents"><span aria-hidden="true">▤</span> Documents</a>
+                <a href="#assistant" class="nav-link" data-section="assistant"><span aria-hidden="true">✳</span> AI assistant</a>
+                <a href="#insights" class="nav-link" data-section="insights"><span aria-hidden="true">◷</span> Intelligence</a>
+            </nav>
+
+            <div class="sidebar-card">
+                <span class="sidebar-card-icon" aria-hidden="true">✦</span>
+                <strong>Your knowledge, in context.</strong>
+                <p>Ask questions across the documents you trust.</p>
+                <a href="#assistant">Start a conversation <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="backend-status" role="status">Checking backend…</span>
+                <span class="sidebar-version">LOCAL WORKSPACE</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PRIVATE KNOWLEDGE WORKSPACE</p>
+                    <h1>Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="connection-pill"><span class="status-dot" aria-hidden="true"></span> <span id="connection-label">Connecting</span></span>
+                    <div class="profile" aria-label="Your profile">IW</div>
+                </div>
+            </header>
+
+            <section class="welcome-section" id="dashboard">
+                <div class="welcome-copy">
+                    <span class="welcome-kicker"><span aria-hidden="true">✦</span> YOUR SECOND BRAIN, IN SYNC</span>
+                    <h2>Your information,<br><span>beautifully connected.</span></h2>
+                    <p>Bring your documents together. Find the detail you need, when you need it.</p>
+                </div>
+                <div class="welcome-action">
+                    <button class="primary-button" id="upload-button" type="button"><span aria-hidden="true">＋</span> Add a document</button>
+                    <span>PDF, DOCX or TXT · Your files stay yours</span>
+                    <input type="file" id="document-input" hidden accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple>
+                </div>
+                <div class="welcome-orbit orbit-one" aria-hidden="true"></div>
+                <div class="welcome-orbit orbit-two" aria-hidden="true"></div>
+            </section>
+
+            <section class="stats-grid" aria-label="Workspace statistics">
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon blue" aria-hidden="true">▤</span><span class="stat-label">TOTAL DOCUMENTS</span></div>
+                    <strong class="stat-value" id="document-count">—</strong>
+                    <p class="stat-foot" id="document-stat-foot">In your workspace</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon green" aria-hidden="true">✓</span><span class="stat-label">PROCESSED</span></div>
+                    <strong class="stat-value" id="processed-count">—</strong>
+                    <p class="stat-foot">Ready for AI search</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon violet" aria-hidden="true">⟡</span><span class="stat-label">KNOWLEDGE BASE</span></div>
+                    <strong class="stat-value stat-value-small" id="ai-memory-status">Checking</strong>
+                    <p class="stat-foot" id="knowledge-detail">Connecting to vector store</p>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span class="stat-icon amber" aria-hidden="true">◷</span><span class="stat-label">RECENT ACTIVITY</span></div>
+                    <strong class="stat-value stat-value-small" id="recent-upload-value">—</strong>
+                    <p class="stat-foot" id="recent-upload-detail">No recent uploads</p>
+                </article>
+            </section>
+
+            <section class="workspace-grid">
+                <section class="panel assistant-panel" id="assistant">
+                    <div class="panel-heading">
+                        <div class="heading-with-icon">
+                            <span class="panel-icon assistant-icon" aria-hidden="true">✳</span>
+                            <div><p class="section-kicker">ASK YOUR KNOWLEDGE BASE</p><h2>AI assistant</h2></div>
+                        </div>
+                        <span class="ai-tag"><span></span> RAG ENABLED</span>
+                    </div>
+                    <div class="chat-placeholder" id="chat-placeholder">
+                        <div class="welcome-spark" aria-hidden="true">✦</div>
+                        <h3>What would you like to know?</h3>
+                        <p>Ask a question and InfoWeave will find relevant passages in your indexed documents.</p>
+                        <div class="suggestion-row">
+                            <button type="button" class="suggestion-chip">Summarize my latest upload</button>
+                            <button type="button" class="suggestion-chip">What deadlines should I know about?</button>
+                        </div>
+                    </div>
+                    <div id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation"></div>
+                    <form class="chat-input" id="chat-form">
+                        <label class="visually-hidden" for="chat-input">Ask a question about your documents</label>
+                        <input type="text" id="chat-input" placeholder="Ask anything about your documents…" autocomplete="off" maxlength="2000">
+                        <button id="send-button" type="submit" aria-label="Send message"><span>Send</span><span aria-hidden="true">↑</span></button>
+                    </form>
+                    <p class="chat-disclaimer">Answers are grounded in your documents. Always verify important details.</p>
+                </section>
+
+                <section class="panel documents-panel" id="documents">
+                    <div class="panel-heading">
+                        <div class="heading-with-icon">
+                            <span class="panel-icon documents-icon" aria-hidden="true">▤</span>
+                            <div><p class="section-kicker">YOUR LIBRARY</p><h2>Documents</h2></div>
+                        </div>
+                        <button class="text-button" id="refresh-documents" type="button" aria-label="Refresh documents">↻ <span>Refresh</span></button>
+                    </div>
+                    <label class="document-search">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <span class="visually-hidden">Search documents by filename</span>
+                        <input id="document-search" type="search" placeholder="Search by filename…" autocomplete="off">
+                        <kbd>Ctrl K</kbd>
+                    </label>
+                    <div class="drop-zone" id="drop-zone" tabindex="0" role="group" aria-label="Choose documents to upload or drop files here">
+                        <span class="drop-icon" aria-hidden="true">↑</span>
+                        <span><strong>Drop files to add them</strong><small>PDF, DOCX or TXT · 10 MB max per file</small></span>
+                        <button class="browse-button" id="browse-files" type="button">Browse</button>
+                    </div>
+                    <div class="upload-progress-wrap" id="upload-progress-wrap" hidden>
+                        <div class="upload-progress-heading"><span id="upload-progress-label">Preparing upload…</span><span id="upload-progress-percent">0%</span></div>
+                        <progress id="upload-progress" max="100" value="0">0%</progress>
+                    </div>
+                    <p id="document-feedback" class="document-feedback" role="status" aria-live="polite"></p>
+                    <div id="recent-documents" class="empty-state" aria-live="polite">Loading your library…</div>
+                </section>
+            </section>
+
+            <section class="panel intelligence-panel" id="insights">
+                <div class="panel-heading">
+                    <div class="heading-with-icon">
+                        <span class="panel-icon intelligence-icon" aria-hidden="true">◷</span>
+                        <div><p class="section-kicker">PERSONAL INTELLIGENCE</p><h2>Details worth remembering</h2></div>
+                    </div>
+                    <span class="local-note"><span aria-hidden="true">⌑</span> Extracted from your documents</span>
+                </div>
+                <p class="intelligence-intro">People, dates, commitments and amounts found by the existing NLP service. Insights are saved in this browser.</p>
+                <div class="insights-grid">
+                    <article class="insight-card">
+                        <div class="insight-heading"><span class="insight-symbol blue">◎</span><h3>People &amp; organizations</h3><span class="insight-count" id="people-count">0</span></div>
+                        <div class="insight-list" id="people-insights"><p class="insight-empty">Upload a document to discover people and organizations.</p></div>
+                    </article>
+                    <article class="insight-card">
+                        <div class="insight-heading"><span class="insight-symbol violet">◷</span><h3>Dates &amp; deadlines</h3><span class="insight-count" id="date-count">0</span></div>
+                        <div class="insight-list" id="date-insights"><p class="insight-empty">Important dates will appear here.</p></div>
+                    </article>
+                    <article class="insight-card">
+                        <div class="insight-heading"><span class="insight-symbol amber">✓</span><h3>Tasks &amp; events</h3><span class="insight-count" id="task-count">0</span></div>
+                        <div class="insight-list" id="task-insights"><p class="insight-empty">Action items and events will appear here.</p></div>
+                    </article>
+                    <article class="insight-card">
+                        <div class="insight-heading"><span class="insight-symbol green">₹</span><h3>Monetary values</h3><span class="insight-count" id="money-count">0</span></div>
+                        <div class="insight-list" id="money-insights"><p class="insight-empty">Amounts found in your documents will appear here.</p></div>
+                    </article>
+                </div>
+            </section>
+            <footer class="footer"><span>InfoWeave AI</span><span>Private by design · Your documents stay in your workspace</span></footer>
+        </main>
+    </div>
+
+    <script src="js/api.js?v=2"></script>
+    <script src="js/dashboard.js?v=4"></script>
+    <script src="js/main.js?v=1"></script>
+</body>
+</html>
